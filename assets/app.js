@@ -73,14 +73,14 @@
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  let homeLanguage = loadJSON('bpmn-decision-lab:home-language:v1', 'fa') === 'en' ? 'en' : 'fa';
+  let homeLanguage = loadJSON('bpmn-decision-lab:home-language:v2', 'en') === 'fa' ? 'fa' : 'en';
   function setHomeLanguage(language) {
     homeLanguage = language === 'en' ? 'en' : 'fa';
     const home = $('bentoHome');
     home.lang = homeLanguage;
     home.dir = homeLanguage === 'en' ? 'ltr' : 'rtl';
     document.querySelectorAll('[data-home-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.homeLang === homeLanguage)));
-    try { localStorage.setItem('bpmn-decision-lab:home-language:v1', JSON.stringify(homeLanguage)); } catch (_) {}
+    try { localStorage.setItem('bpmn-decision-lab:home-language:v2', JSON.stringify(homeLanguage)); } catch (_) {}
     if (document.body.classList.contains('home-open')) {
       document.documentElement.lang = homeLanguage;
       document.documentElement.dir = home.dir;
