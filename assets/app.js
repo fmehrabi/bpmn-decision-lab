@@ -10,7 +10,9 @@
   const setLanguage = (value) => {
     language = value === 'fa' ? 'fa' : 'en';
     document.documentElement.lang = language;
-    document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
+    // Keep the header and viewport direction stable; mirror only learning content.
+    document.documentElement.dir = 'ltr';
+    document.getElementById('site-content').dir = language === 'fa' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-set-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setLang === language)));
     try { localStorage.setItem(key, language); } catch (_) {}
   };
