@@ -3,6 +3,7 @@
   'use strict';
   const key = 'bpmn-decision-lab:case-language:v1';
   const home = document.getElementById('home');
+  const collection = document.getElementById('cases');
   const casePage = document.getElementById('case-01');
   let language = 'en';
   try { if (localStorage.getItem(key) === 'fa') language = 'fa'; } catch (_) {}
@@ -15,9 +16,14 @@
   };
   const render = (focus = false) => {
     const isCase = location.hash === '#case-01';
-    home.hidden = isCase;
+    const isCollection = location.hash === '#cases';
+    home.hidden = isCase || isCollection;
+    collection.hidden = !isCollection;
     casePage.hidden = !isCase;
-    if (focus && isCase) document.getElementById('case-title').focus({preventScroll:true});
+    if (focus) {
+      const titleId = isCase ? 'case-title' : isCollection ? 'collection-title' : 'home-title';
+      document.getElementById(titleId).focus({preventScroll:true});
+    }
     window.scrollTo({top:0,behavior:'instant'});
   };
   document.querySelectorAll('[data-set-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang)));

@@ -61,3 +61,35 @@ html[lang=fa] .case-text{line-height:2.25}
 @media(max-width:900px){.case-tile{grid-column:span 6;min-height:310px}.empty-tile{grid-column:span 3;min-height:210px}}
 @media(max-width:540px){.site-shell{padding:18px 15px 25px}.site-header{margin-bottom:20px;gap:10px}.brand img{width:37px;height:39px}.brand-type strong{font-size:21px}.brand-type>span{font-size:13px}.brand-type{padding-left:8px}.brand{gap:7px}.language button{padding:5px 10px}.bento-grid{gap:12px}.case-tile{display:block;padding:24px;min-height:0;border-radius:19px}.tile-content{max-width:100%}.case-tile h1{font-size:34px}.tile-art{display:block;position:static;width:48%;max-width:170px;margin:18px auto 0;transform:none}.empty-tile{min-height:135px;border-radius:19px}.case-paper{border-radius:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.case-page:not([hidden]),.art-node{animation:none}.motion-token{display:none}.case-tile,.arrow{transition:none}}
+
+/* Case library: independent, expandable middle level. */
+.tile-intro{font-size:clamp(13px,1.15vw,16px);line-height:1.75;color:#514b5d;margin:-11px 0 22px;max-width:380px}
+.library-art{width:34%;inset-inline-end:3%;max-width:260px}
+.library-sheet.rear{animation:sheet-rear 4.8s ease-in-out infinite}
+.library-sheet.middle{animation:sheet-middle 4.8s ease-in-out infinite}
+@keyframes sheet-rear{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-4px)}}
+@keyframes sheet-middle{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-2px)}}
+.collection-page{max-width:1200px;margin:0 auto}
+.collection-heading{margin:4px 0 28px}
+.collection-heading h1{font-size:clamp(29px,3.8vw,48px);font-weight:750;line-height:1.18;letter-spacing:-.04em;margin:10px 0 8px}
+html[lang=fa] .collection-heading h1{line-height:1.5;letter-spacing:-.025em}
+.collection-heading p{margin:0;color:#606168;font-size:15px}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.collection-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e4e0df;border-radius:20px;overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.collection-card:hover{border-color:#b3beb2;box-shadow:0 10px 28px #34353d10}
+.collection-cover{background:#cfdfd3;overflow:hidden;aspect-ratio:8/5}
+.collection-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.collection-card:hover .collection-cover img{transform:scale(1.035)}
+.collection-card-content{padding:21px 22px 18px;display:flex;flex-direction:column;flex:1}
+.collection-category{font:700 10px/1.5 "IBM Plex Sans",Inter,"Segoe UI",sans-serif;letter-spacing:.1em;color:#526c5c}
+html[lang=fa] .collection-category{font-family:Peyda,Tahoma,sans-serif;letter-spacing:0}
+.collection-card h2{font-size:clamp(18px,1.7vw,23px);line-height:1.35;letter-spacing:-.025em;margin:10px 0 20px;font-weight:700}
+html[lang=fa] .collection-card h2{line-height:1.6}
+.collection-card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #eeece9;font-size:12px;color:#686970}
+.collection-arrow{display:grid;place-items:center;width:34px;height:34px;border:1px solid #b9c9bd;border-radius:50%;font-size:18px;color:#526c5c;transition:background .2s,transform .2s}
+.collection-card:hover .collection-arrow{background:#cfdfd3;transform:translate(1px,-1px)}
+.collection-empty{min-height:260px;border:1px dashed #d9d5d0;background:#ebe9e5;border-radius:20px;pointer-events:none}
+.case-paper h1{margin-top:0}
+@media(max-width:900px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.collection-grid{grid-template-columns:1fr;gap:14px}.collection-empty{min-height:180px}.library-art{width:44%;max-width:150px}.collection-heading{margin-bottom:20px}.collection-card-content{padding:18px}}
+@media(prefers-reduced-motion:reduce){.library-sheet,.collection-card,.collection-cover img,.collection-arrow{animation:none;transition:none}}

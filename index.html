@@ -23,26 +23,34 @@
       </div>
     </header>
     <main>
-      <section id="home" aria-label="BPMN cases">
+      <section id="home" aria-labelledby="home-title">
         <div class="bento-grid">
-          <a class="case-tile reveal" href="#case-01" style="--step:1">
+          <a class="case-tile reveal" href="#cases" style="--step:1">
             <div class="tile-content">
-              <div class="eyebrow"><span lang="en" data-lang="en">EXAMPLE 01</span><span lang="fa" data-lang="fa">مثال ۱</span></div>
-              <h1><span lang="en" data-lang="en">Sales Process in a Food Company</span><span lang="fa" data-lang="fa">فرآیند فروش در یک شرکت مواد غذایی</span></h1>
-              <span class="case-link"><span lang="en" data-lang="en">Explore the case</span><span lang="fa" data-lang="fa">ورود به کیس</span><span class="arrow" aria-hidden="true">↗</span></span>
+              <div class="eyebrow"><span lang="en" data-lang="en">LEARNING BY DOING</span><span lang="fa" data-lang="fa">یادگیری از طریق تجربه</span></div>
+              <h1 id="home-title" tabindex="-1"><span lang="en" data-lang="en">Process Case Studies</span><span lang="fa" data-lang="fa">مطالعات موردی فرایند</span></h1>
+              <p class="tile-intro"><span lang="en" data-lang="en">Explore real-world business process scenarios.</span><span lang="fa" data-lang="fa">سناریوهای فرایندهای کسب‌وکار را در دنیای واقعی بررسی کنید.</span></p>
+              <span class="case-link"><span lang="en" data-lang="en">Explore cases</span><span lang="fa" data-lang="fa">مشاهده مطالعات موردی</span><span class="arrow" aria-hidden="true">↗</span></span>
             </div>
-            <svg class="tile-art" viewBox="0 0 210 164" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="24" cy="82" r="10" fill="#f5f4f1"/>
-              <path d="M34 82H59m-5-5 5 5-5 5"/>
-              <rect class="art-node" x="59" y="64" width="48" height="36" rx="7" fill="#f5f4f1"/>
-              <path d="M107 82h15m16-16 16 16-16 16-16-16z"/>
-              <path d="M154 82h17V40h12m-12 42v42h12"/>
-              <circle class="art-node second" cx="190" cy="40" r="8" fill="#f5f4f1"/>
-              <circle class="art-node third" cx="190" cy="124" r="8" fill="#f5f4f1"/>
-              <circle class="motion-token" r="3.4" fill="currentColor" stroke="none"><animateMotion path="M34 82H59" dur="1.8s" repeatCount="indefinite"/></circle>
-              <circle class="motion-token" r="3.4" fill="currentColor" stroke="none"><animateMotion path="M154 82H171V40H182" dur="2.8s" repeatCount="indefinite"/></circle>
-              <circle class="motion-token" r="3.4" fill="currentColor" stroke="none"><animateMotion path="M154 82H171V124H182" dur="2.8s" begin="-1.4s" repeatCount="indefinite"/></circle>
-            </svg>
+            <svg class="tile-art library-art" viewBox="0 0 180 190" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g class="library-sheet rear"><rect x="49" y="13" width="104" height="132" rx="11" fill="#f5f4f1" opacity=".34"/></g>
+  <g class="library-sheet middle"><rect x="37" y="24" width="104" height="132" rx="11" fill="#f5f4f1" opacity=".67"/></g>
+  <g class="library-sheet front">
+    <rect x="25" y="36" width="104" height="132" rx="11" fill="#f5f4f1"/>
+    <path d="M42 54h43M42 62h26" opacity=".5"/>
+    <circle cx="45" cy="83" r="6" fill="#cfdfd3"/>
+    <path d="M51 83h12"/>
+    <rect class="art-node" x="63" y="75" width="27" height="16" rx="4" fill="#cfdfd3"/>
+    <path d="M90 83h18v27H92"/>
+    <path class="art-node second" d="m82 100 10 10-10 10-10-10z" fill="#e7dfc3"/>
+    <path d="M72 110H45v19h20"/>
+    <circle class="art-node third" cx="73" cy="129" r="6" fill="#d0dbe7"/>
+    <path d="M42 146h70M42 153h48" opacity=".5"/>
+    <circle class="motion-token" r="2.7" fill="currentColor" stroke="none"><animateMotion path="M51 83H63" dur="1.7s" repeatCount="indefinite"/></circle>
+    <circle class="motion-token" r="2.7" fill="currentColor" stroke="none"><animateMotion path="M90 83H108V110H92" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle class="motion-token" r="2.7" fill="currentColor" stroke="none"><animateMotion path="M72 110H45V129H65" dur="2.7s" begin="-1.1s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>
           </a>
           <div class="empty-tile empty-sage reveal" style="--step:2" aria-hidden="true"></div>
           <div class="empty-tile empty-peach reveal" style="--step:3" aria-hidden="true"></div>
@@ -50,17 +58,35 @@
           <div class="empty-tile empty-sand reveal" style="--step:5" aria-hidden="true"></div>
         </div>
       </section>
-      <section id="case-01" class="case-page" hidden>
-        <a href="#home" class="back-link"><span class="back-icon" aria-hidden="true">←</span><span lang="en" data-lang="en">Back to cases</span><span lang="fa" data-lang="fa">بازگشت به مثال‌ها</span></a>
+      <section id="cases" class="collection-page" aria-labelledby="collection-title" hidden>
+        <a href="#home" class="back-link"><span class="back-icon" aria-hidden="true">←</span><span lang="en" data-lang="en">Back to home</span><span lang="fa" data-lang="fa">بازگشت به صفحه اصلی</span></a>
+        <header class="collection-heading reveal">
+          <div class="eyebrow"><span lang="en" data-lang="en">CASE LIBRARY</span><span lang="fa" data-lang="fa">کتابخانه مطالعات موردی</span></div>
+          <h1 id="collection-title" tabindex="-1"><span lang="en" data-lang="en">Process Case Studies</span><span lang="fa" data-lang="fa">مطالعات موردی فرایند</span></h1>
+          <p><span lang="en" data-lang="en">Choose a business process to explore.</span><span lang="fa" data-lang="fa">یک فرایند کسب‌وکار را برای بررسی انتخاب کنید.</span></p>
+        </header>
+        <div class="collection-grid">
+          <a class="collection-card reveal" href="#case-01" style="--step:1">
+            <div class="collection-cover"><img src="./assets/covers/food-sales.svg" width="640" height="400" alt=""></div>
+            <div class="collection-card-content">
+              <div class="collection-category"><span lang="en" data-lang="en">SALES &amp; OPERATIONS</span><span lang="fa" data-lang="fa">فروش و عملیات</span></div>
+              <h2><span lang="en" data-lang="en">Sales Process in a Food Company</span><span lang="fa" data-lang="fa">فرآیند فروش در یک شرکت مواد غذایی</span></h2>
+              <div class="collection-card-bottom"><span><span lang="en" data-lang="en">Business process</span><span lang="fa" data-lang="fa">فرایند کسب‌وکار</span></span><span class="collection-arrow" aria-hidden="true">↗</span></div>
+            </div>
+          </a>
+          <div class="collection-empty reveal" style="--step:2" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section id="case-01" class="case-page" aria-labelledby="case-title" hidden>
+        <a href="#cases" class="back-link"><span class="back-icon" aria-hidden="true">←</span><span lang="en" data-lang="en">Back to cases</span><span lang="fa" data-lang="fa">بازگشت به مطالعات موردی</span></a>
         <article class="case-paper">
-          <div class="case-number"><span lang="en" data-lang="en">EXAMPLE 01</span><span lang="fa" data-lang="fa">مثال ۱</span></div>
-          <h1 tabindex="-1" id="case-title"><span lang="en" data-lang="en">Example 1. Sales Process in a Food Company</span><span lang="fa" data-lang="fa">مثال ۱. فرآیند فروش در یک شرکت مواد غذایی</span></h1>
+          <h1 tabindex="-1" id="case-title"><span lang="en" data-lang="en">Sales Process in a Food Company</span><span lang="fa" data-lang="fa">فرآیند فروش در یک شرکت مواد غذایی</span></h1>
           <div class="case-rule"></div>
           <p class="case-text"><span lang="en" data-lang="en">The Sales Department receives a purchase request from the customer and then verifies the validity of the request. If the request is approved, it is forwarded to the Warehouse Department; otherwise, the sales process ends. Upon receiving the request, the Warehouse Department checks inventory levels to determine whether the ordered quantity is available in stock. If sufficient inventory is available, the product is shipped to the customer and the process ends. If inventory is insufficient, the Warehouse Department sends a production request to the Production Department. Upon receiving the production order, the Production Department provides a production schedule, manufactures the product, and sends it to the warehouse.</span><span lang="fa" data-lang="fa">واحد فروش درخواست خرید را از مشتری دریافت می‌کند و سپس اعتبار درخواست دریافت‌شده را بررسی می‌نماید. در صورتی که درخواست مورد تأیید باشد، آن را به انبار ارسال می‌کند و اگر مورد تأیید نباشد، فرآیند فروش به اتمام می‌رسد. پس از دریافت درخواست در انبار، میزان موجودی بررسی می‌شود تا مشخص گردد آیا کالا به میزان سفارش داده شده در انبار موجود است یا خیر. چنانچه موجودی کافی باشد، محصول برای مشتری ارسال شده و فرآیند پایان می‌یابد، اما در صورتی که موجودی کافی نباشد، درخواست تولید محصول از سوی انبار به تولید ارسال می‌شود. در ادامه، واحد تولید پس از دریافت سفارش تولید، زمان‌بندی تولید را ارائه داده و اقدام به تولید محصول و ارسال آن به انبار می‌نماید.</span></p>
         </article>
       </section>
     </main>
-    <noscript><p>JavaScript is required to switch languages and open the case. برای تغییر زبان و ورود به مثال، جاوااسکریپت را فعال کنید.</p></noscript>
+    <noscript><p>JavaScript is required to switch languages and navigate the case library. برای تغییر زبان و ورود به مطالعات موردی، جاوااسکریپت را فعال کنید.</p></noscript>
   </div>
 </body>
 </html>
