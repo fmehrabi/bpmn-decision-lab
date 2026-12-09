@@ -56,14 +56,48 @@
   // ---------------------------------------------------------------------------
   // Navigation
   // ---------------------------------------------------------------------------
-  function navigate(viewId) {
-    if (!PAGE_TITLES[viewId]) return;
-    document.querySelectorAll('.view').forEach((view) => view.classList.toggle('active', view.id === viewId));
-    document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === viewId));
-    $('pageTitle').textContent = PAGE_TITLES[viewId];
-    if (viewId === 'insights') renderReport();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function navigate(viewId, updateHash = true) {
+    if (viewId !== 'home' && !Object.prototype.hasOwnProperty.call(PAGE_TITLES, viewId)) return;
+    if (updateHash && location.hash !== '#' + viewId) {
+      window.history.pushState(null, '', '#' + viewId);
+    }
+    const home = viewId === 'home';
+    document.body.classList.toggle('home-open', home);
+    document.documentElement.lang = home ? homeLanguage : 'fa';
+    document.documentElement.dir = home && homeLanguage === 'en' ? 'ltr' : 'rtl';
+    if (!home) {
+      document.querySelectorAll('.view').forEach((view) => view.classList.toggle('active', view.id === viewId));
+      document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === viewId));
+      $('pageTitle').textContent = PAGE_TITLES[viewId];
+      if (viewId === 'insights') renderReport();
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
+  let homeLanguage = loadJSON('bpmn-decision-lab:home-language:v1', 'fa') === 'en' ? 'en' : 'fa';
+  function setHomeLanguage(language) {
+    homeLanguage = language === 'en' ? 'en' : 'fa';
+    const home = $('bentoHome');
+    home.lang = homeLanguage;
+    home.dir = homeLanguage === 'en' ? 'ltr' : 'rtl';
+    document.querySelectorAll('[data-home-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.homeLang === homeLanguage)));
+    try { localStorage.setItem('bpmn-decision-lab:home-language:v1', JSON.stringify(homeLanguage)); } catch (_) {}
+    if (document.body.classList.contains('home-open')) {
+      document.documentElement.lang = homeLanguage;
+      document.documentElement.dir = home.dir;
+    }
+  }
+  function routeFromHash() {
+    const route = location.hash.slice(1);
+    navigate(Object.prototype.hasOwnProperty.call(PAGE_TITLES, route) ? route : 'home', false);
+  }
+  document.querySelectorAll('[data-home-lang]').forEach(button => button.addEventListener('click', () => setHomeLanguage(button.dataset.homeLang)));
+  document.querySelectorAll('#bentoHome a[href^="#"], .workspace-home-link').forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    navigate(link.getAttribute('href').slice(1));
+  }));
+  window.addEventListener('hashchange', routeFromHash);
+  window.addEventListener('popstate', routeFromHash);
   document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => navigate(button.dataset.view)));
   document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => navigate(button.dataset.go)));
 
@@ -664,4 +698,6 @@
     setHidden($('assessmentComplete'), false);
     setHidden($('questionWorkspace'), true);
   }
+  setHomeLanguage(homeLanguage);
+  routeFromHash();
 })();
