@@ -107,3 +107,29 @@ html{scrollbar-gutter:stable}
 #home .eyebrow{color:#463c52}
 #home .tile-intro{color:#40394b}
 #home .tile-art{color:#685c78}
+
+/* Shared motion language and soft homepage elevation. */
+:root{
+  --motion-fast:180ms;
+  --motion-normal:260ms;
+  --motion-ease:cubic-bezier(.22,.61,.36,1);
+}
+#home .case-tile,#home .empty-tile{
+  box-shadow:0 2px 5px rgba(52,53,61,.045),0 9px 22px -9px rgba(52,53,61,.17);
+}
+#home .case-tile:hover{
+  box-shadow:0 4px 9px rgba(52,53,61,.06),0 14px 28px -10px rgba(52,53,61,.22);
+}
+#site-content{min-width:0}
+#site-content.is-transitioning{pointer-events:none}
+#site-content.is-transitioning .reveal,#site-content.is-transitioning .case-page:not([hidden]){
+  animation:none;
+}
+.language button{transition:background-color var(--motion-normal) var(--motion-ease),color var(--motion-normal) var(--motion-ease),box-shadow var(--motion-normal) var(--motion-ease)}
+.case-link,.back-link,.brand{transition:opacity var(--motion-fast) var(--motion-ease),background-color var(--motion-normal) var(--motion-ease),color var(--motion-normal) var(--motion-ease)}
+.back-link:hover,.brand:hover{opacity:.76}
+.case-tile,.collection-card,.collection-arrow{transition:box-shadow var(--motion-normal) var(--motion-ease),border-color var(--motion-normal) var(--motion-ease),background-color var(--motion-normal) var(--motion-ease)}
+.collection-cover img{transition:transform 400ms var(--motion-ease),opacity var(--motion-normal) var(--motion-ease)}
+@media(prefers-reduced-motion:reduce){
+  .language button,.case-link,.back-link,.brand,.case-tile,.collection-card,.collection-arrow,.collection-cover img{transition:none}
+}

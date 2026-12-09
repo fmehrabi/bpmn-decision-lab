@@ -39,6 +39,9 @@ jobs:
       - name: Run simulation and assessment smoke tests
         run: node tests/smoke-test.js
 
+      - name: Run UI fade navigation tests
+        run: node tests/ui-navigation-test.js
+
       - name: Check JavaScript syntax
         run: |
           node --check assets/app.js
