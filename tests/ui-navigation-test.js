@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const src = fs.readFileSync(path.join(__dirname,'../assets/app.js'),'utf8');
 async function run(reduced) {
-  const pageIds=['home','cases','case-01'];
+  const pageIds=['cases','case-01','case-02'];
   const focus=[];
   const pages=pageIds.map(id=>({id,hidden:false,querySelector:()=>({focus:()=>focus.push(id)})}));
   const transitions=[], pending=[], events={}, docEvents={}, store=new Map();
@@ -34,14 +34,14 @@ async function run(reduced) {
   const step=async()=>{if(!reduced){assert.ok(pending.length);pending.shift()();}await tick();};
   const active=()=>pages.filter(p=>!p.hidden).map(p=>p.id);
   const clickRoute=route=>{const link={target:'',getAttribute:()=> '#'+route,hasAttribute:()=>false};docEvents.click({button:0,target:{closest:()=>link},preventDefault(){}});};
-  assert.deepEqual(active(),['home']);
-  assert.equal(document.documentElement.lang,'en');
-  clickRoute('cases');
-  if(!reduced)assert.deepEqual(active(),['home']);
-  await step();
   assert.deepEqual(active(),['cases']);
+  assert.equal(document.documentElement.lang,'en');
+  clickRoute('case-02');
+  if(!reduced)assert.deepEqual(active(),['cases']);
   await step();
-  assert.equal(focus.at(-1),'cases');
+  assert.deepEqual(active(),['case-02']);
+  await step();
+  assert.equal(focus.at(-1),'case-02');
   assert.equal(classes.size,0);
   buttons[0].click();
   if(!reduced)assert.equal(content.dir,'ltr');
@@ -59,7 +59,7 @@ async function run(reduced) {
   assert.deepEqual(active(),['case-01']);
   assert.equal(content.dir,'ltr');
   await step();
-  location.hash='#cases';events.popstate();events.hashchange();
+  location.hash='#home';events.popstate();events.hashchange();
   await step();await step();
   assert.deepEqual(active(),['cases']);
   assert.equal(content.style.opacity,'');

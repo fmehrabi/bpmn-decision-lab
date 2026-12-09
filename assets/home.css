@@ -133,3 +133,32 @@ html{scrollbar-gutter:stable}
 @media(prefers-reduced-motion:reduce){
   .language button,.case-link,.back-link,.brand,.case-tile,.collection-card,.collection-arrow,.collection-cover img{transition:none}
 }
+
+/* The case library is now the homepage. */
+.collection-heading{max-width:860px;margin:6px 0 30px}
+.collection-heading h1{font-size:clamp(32px,3.8vw,48px)}
+.collection-heading p{max-width:800px;font-size:15px;line-height:1.9;color:#474854}
+html[lang=fa] .collection-heading p{line-height:2.1}
+.collection-card{box-shadow:0 2px 5px rgba(52,53,61,.045),0 9px 22px -9px rgba(52,53,61,.17)}
+.collection-card:hover{box-shadow:0 4px 9px rgba(52,53,61,.06),0 14px 28px -10px rgba(52,53,61,.22)}
+.collection-cover.cover-warehouse{background:#acbacd}
+.case-subsection{margin-top:32px}
+.case-subsection h2{font-size:clamp(19px,2vw,24px);font-weight:700;line-height:1.45;letter-spacing:-.02em;margin:0 0 14px}
+html[lang=fa] .case-subsection h2{line-height:1.7;letter-spacing:0}
+.case-table-wrap{overflow-x:auto;border:1px solid #e3dfdb;border-radius:14px;background:#fff}
+.case-table-wrap:focus-visible{outline:2px solid #655579;outline-offset:3px}
+.case-table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px;line-height:1.65}
+.case-table th,.case-table td{text-align:start;vertical-align:middle;padding:14px 16px;border-bottom:1px solid #ebe7e2}
+.case-table thead th{background:#e8e4ed;color:#3e374a;font-weight:700}
+.case-table tbody tr:nth-child(even){background:#f8f7f5}
+.case-table tbody tr:last-child td{border-bottom:0}
+.case-table th:first-child,.case-table td:first-child{width:58px;text-align:center}
+.case-table .numeric{white-space:nowrap;font-variant-numeric:tabular-nums}
+.case-note{margin:0 0 16px;font-size:15px;line-height:1.95;color:#4a4b51}
+.resource-grid,.demand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.demand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.case-metric{min-width:0;background:#f7f5f1;border:1px solid #e7e2dc;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.case-metric dt{font-size:13px;color:#565760;line-height:1.65}
+.case-metric dd{margin:0;font-size:25px;font-weight:700;line-height:1.5;color:#34353d;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.demand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.resource-grid{grid-template-columns:1fr}.case-table th,.case-table td{padding:10px 12px}.case-metric{padding:12px}.case-subsection{margin-top:25px}}
