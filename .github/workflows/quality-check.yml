@@ -42,8 +42,13 @@ jobs:
       - name: Run UI fade navigation tests
         run: node tests/ui-navigation-test.js
 
+      - name: Validate sales data and asset links
+        run: node tests/sales-lab-test.js
+
       - name: Check JavaScript syntax
         run: |
+          node --check assets/sales-lab.js
+          node --check assets/sales-data.js
           node --check assets/app.js
           node --check assets/simulator.js
           node --check assets/data.js
