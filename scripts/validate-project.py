@@ -5,6 +5,7 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
@@ -40,7 +41,7 @@ class Parser(HTMLParser):
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 parser = Parser(); parser.feed(html)
 for ref in parser.refs:
-    target = (ROOT / ref).resolve()
+    target = (ROOT / unquote(ref)).resolve()
     if not target.exists():
         raise SystemExit(f"Broken local asset reference in index.html: {ref}")
 
