@@ -45,8 +45,14 @@ jobs:
       - name: Validate sales data and asset links
         run: node tests/sales-lab-test.js
 
+      - name: Validate insight content and evidence points
+        run: |
+          node tests/sales-insights-test.js
+          node tests/sales-insights-ui-test.js
+
       - name: Check JavaScript syntax
         run: |
+          node --check assets/sales-insights.js
           node --check assets/sales-lab.js
           node --check assets/sales-data.js
           node --check assets/app.js
