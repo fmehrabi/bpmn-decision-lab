@@ -1,12 +1,14 @@
+/* Estedad variable font, SIL OFL 1.1 — upstream: aminabedi68/Estedad. */
+@font-face{font-family:Estedad;src:url("./fonts/estedad/Estedad-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 /* BPMN Decision Lab — case-based Muted Pastel Bento */
 :root{color-scheme:light;--bg:#f5f4f1;--ink:#34353d;--lavender:#d9d3e5;--sage:#cfdfd3;--peach:#e6d1c5;--blue:#d0dbe7;--sand:#e7dfc3}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 Inter,"Segoe UI",Arial,sans-serif}
-html[lang=fa] body{font-family:Peyda,Tahoma,"Segoe UI",sans-serif}
+html[lang=fa] body{font-family:"Estedad",Tahoma,"Segoe UI",sans-serif}
 [lang=en]:not(html){font-family:Inter,"Segoe UI",Arial,sans-serif}
-[lang=fa]:not(html){font-family:Peyda,Tahoma,"Segoe UI",sans-serif}
+[lang=fa]:not(html){font-family:"Estedad",Tahoma,"Segoe UI",sans-serif}
 html[lang=en] [data-lang=fa],html[lang=fa] [data-lang=en]{display:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
@@ -27,7 +29,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #655579;outline-offset:5p
 .case-tile:hover{border-color:#34353d28;box-shadow:0 9px 22px #34353d12}
 .tile-content{max-width:65%;position:relative;z-index:1}
 .eyebrow,.case-number{font:700 11px/1.5 "IBM Plex Sans",Inter,"Segoe UI",sans-serif;letter-spacing:.13em;color:#655c73}
-html[lang=fa] .eyebrow,html[lang=fa] .case-number{letter-spacing:0;font-family:Peyda,Tahoma,sans-serif}
+html[lang=fa] .eyebrow,html[lang=fa] .case-number{letter-spacing:0;font-family:"Estedad",Tahoma,sans-serif}
 .case-tile h1{font-size:clamp(32px,3.8vw,55px);font-weight:750;line-height:1.13;letter-spacing:-.045em;margin:19px 0 26px;color:#35323d}
 html[lang=fa] .case-tile h1{line-height:1.5;letter-spacing:-.025em}
 .case-link{display:inline-flex;align-items:center;gap:15px;border-radius:99px;background:#35323d;color:white;padding:11px 20px;font-size:13px;font-weight:650}
@@ -82,7 +84,7 @@ html[lang=fa] .collection-heading h1{line-height:1.5;letter-spacing:-.025em}
 .collection-card:hover .collection-cover img{transform:scale(1.035)}
 .collection-card-content{padding:21px 22px 18px;display:flex;flex-direction:column;flex:1}
 .collection-category{font:700 10px/1.5 "IBM Plex Sans",Inter,"Segoe UI",sans-serif;letter-spacing:.1em;color:#526c5c}
-html[lang=fa] .collection-category{font-family:Peyda,Tahoma,sans-serif;letter-spacing:0}
+html[lang=fa] .collection-category{font-family:"Estedad",Tahoma,sans-serif;letter-spacing:0}
 .collection-card h2{font-size:clamp(18px,1.7vw,23px);line-height:1.35;letter-spacing:-.025em;margin:10px 0 20px;font-weight:700}
 html[lang=fa] .collection-card h2{line-height:1.6}
 .collection-card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #eeece9;font-size:12px;color:#686970}
@@ -162,3 +164,10 @@ html[lang=fa] .case-subsection h2{line-height:1.7;letter-spacing:0}
 .case-metric dd{margin:0;font-size:25px;font-weight:700;line-height:1.5;color:#34353d;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.demand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.resource-grid{grid-template-columns:1fr}.case-table th,.case-table td{padding:10px 12px}.case-metric{padding:12px}.case-subsection{margin-top:25px}}
+
+/* Persian typography: preserve the English wordmark and language switch. */
+html[lang=fa] #site-content,html[lang=fa] .sales-image-dialog{font-family:Estedad,Tahoma,"Segoe UI",sans-serif}
+html[lang=fa] #site-content h1,html[lang=fa] #site-content h2,html[lang=fa] #site-content h3{letter-spacing:normal}
+html[lang=fa] .sales-head h1{line-height:1.55}
+html[lang=fa] .sales-chart svg text{font-family:Estedad,Tahoma,sans-serif}
+html[lang=fa] #site-content select,html[lang=fa] #site-content input{font-family:inherit}
