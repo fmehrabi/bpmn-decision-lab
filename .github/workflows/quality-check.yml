@@ -50,6 +50,7 @@ jobs:
           node tests/sales-insights-test.js
           node tests/sales-insights-ui-test.js
           node tests/workspace-test.js
+          node tests/case-library-test.js
 
       - name: Check JavaScript syntax
         run: |

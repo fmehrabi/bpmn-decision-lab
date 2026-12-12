@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const src = fs.readFileSync(path.join(__dirname,'../assets/app.js'),'utf8');
 async function run(reduced) {
-  const pageIds=['cases','case-01','case-02'];
+  const pageIds=['cases',...Array.from({length:10},(_,i)=>'case-'+String(i+1).padStart(2,'0'))];
   const focus=[];
   const pages=pageIds.map(id=>({id,hidden:false,querySelector:()=>({focus:()=>focus.push(id)})}));
   const transitions=[], pending=[], events={}, docEvents={}, store=new Map();
