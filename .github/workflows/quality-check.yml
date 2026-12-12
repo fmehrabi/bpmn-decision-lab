@@ -49,9 +49,11 @@ jobs:
         run: |
           node tests/sales-insights-test.js
           node tests/sales-insights-ui-test.js
+          node tests/workspace-test.js
 
       - name: Check JavaScript syntax
         run: |
+          node --check assets/workspace.js
           node --check assets/sales-insights.js
           node --check assets/sales-lab.js
           node --check assets/sales-data.js
