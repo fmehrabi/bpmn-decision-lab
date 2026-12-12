@@ -70,3 +70,6 @@ html[lang=fa] .collection-junction{transform:translate(-50%,50%) rotate(45deg)}
   .workspace-layout[data-workspace-context=library] .collection-grid{--case-gap:18px}
   .collection-cell:not(:last-child)::after{display:block}
 }
+
+/* Wide photographic covers: show the complete process illustration without cropping it. */
+.workspace-layout[data-workspace-context=library] .collection-cover:has(img[data-case-cover]){background:linear-gradient(145deg,#e7f2fa,#e9eaf6)}.workspace-layout[data-workspace-context=library] .collection-cover img[data-case-cover]{object-fit:contain}.collection-cover:has(img[src$="cover-placeholder.svg"]){background:#e8eef5!important}
