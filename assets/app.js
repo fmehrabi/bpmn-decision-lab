@@ -4,7 +4,7 @@
   const key = 'bpmn-decision-lab:case-language:v1';
   const content = document.getElementById('site-content');
   const pages = new Map(Array.from(content.querySelectorAll(':scope > section[id]'), page => [page.id, page]));
-  const validRoute = value => pages.has(value) ? value : 'cases';
+  const validRoute = value => pages.has(value) ? value : (value === 'sales-replay' || value === 'sales-decision') && pages.has('sales-dashboard') ? 'sales-dashboard' : 'cases';
   const routeFromLocation = () => validRoute(location.hash.slice(1));
   const normalizeLanguage = value => value === 'fa' ? 'fa' : 'en';
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
