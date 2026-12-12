@@ -73,3 +73,43 @@ html[lang=fa] .collection-junction{transform:translate(-50%,50%) rotate(45deg)}
 
 /* Wide photographic covers: show the complete process illustration without cropping it. */
 .workspace-layout[data-workspace-context=library] .collection-cover:has(img[data-case-cover]){background:linear-gradient(145deg,#e7f2fa,#e9eaf6)}.workspace-layout[data-workspace-context=library] .collection-cover img[data-case-cover]{object-fit:contain}.collection-cover:has(img[src$="cover-placeholder.svg"]){background:#e8eef5!important}
+
+/* Full-width photographic case covers: a landscape image above each readable title. */
+.workspace-layout[data-workspace-context=library] .collection-card{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  min-height:0;
+  align-content:start;
+}
+.workspace-layout[data-workspace-context=library] .collection-cover,
+.workspace-layout[data-workspace-context=library] .collection-cover.cover-warehouse{
+  width:100%;
+  aspect-ratio:16/9;
+  height:auto;
+  min-height:0;
+  overflow:hidden;
+}
+.workspace-layout[data-workspace-context=library] .collection-cover img[data-case-cover]{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.workspace-layout[data-workspace-context=library] .collection-card:hover .collection-cover img{transform:none}
+.workspace-layout[data-workspace-context=library] .collection-card-content{
+  min-width:0;
+  min-height:128px;
+  padding:15px 16px 13px;
+  justify-content:flex-start;
+}
+.workspace-layout[data-workspace-context=library] .collection-card h2{
+  font-size:clamp(16px,1.35vw,20px);
+  line-height:1.55;
+  margin:7px 0 12px;
+  overflow-wrap:anywhere;
+}
+.workspace-layout[data-workspace-context=library] .collection-card-bottom{margin-top:auto}
+@media(max-width:760px){
+  .workspace-layout[data-workspace-context=library] .collection-card-content{min-height:0;padding:14px}
+}
