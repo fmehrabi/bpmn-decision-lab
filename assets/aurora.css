@@ -45,3 +45,28 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.75}a:foc
 
 /* Three cards per desktop row; preserve readable cards on smaller screens. */
 @media (min-width:761px) and (max-width:1099px){.workspace-layout[data-workspace-context=library] .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Aurora x BPMN: fading lines and gateway diamonds only between library cards. */
+.workspace-layout[data-workspace-context=library] .collection-grid{--case-gap:24px;gap:var(--case-gap)}
+.collection-cell{position:relative;display:grid;min-width:0;align-items:stretch}
+.collection-cell>.collection-card{min-width:0}
+.collection-cell::before,.collection-cell::after,.collection-junction{position:absolute;pointer-events:none;display:none}
+.collection-cell::before{content:"";inset-inline-end:calc(var(--case-gap)/-2);top:3px;bottom:3px;width:1px;background:linear-gradient(to bottom,transparent,#16a3a6a6 48%,transparent);transform:translateX(50%)}
+html[lang=fa] .collection-cell::before{transform:translateX(-50%)}
+.collection-cell::after{content:"";inset-inline:0;bottom:calc(var(--case-gap)/-2);height:1px;background:linear-gradient(to right,transparent,#8970dfb3 50%,transparent);transform:translateY(50%)}
+.collection-junction{inset-inline-end:calc(var(--case-gap)/-2);bottom:calc(var(--case-gap)/-2);width:8px;height:8px;box-sizing:border-box;border:1px solid #45a5b4;background:#f1f4f9;border-radius:1px;transform:translate(50%,50%) rotate(45deg);z-index:1}
+html[lang=fa] .collection-junction{transform:translate(-50%,50%) rotate(45deg)}
+@media(min-width:1100px){
+  .collection-cell:not(:nth-child(3n)):not(:last-child)::before{display:block}
+  .collection-cell:has(~.collection-cell:nth-child(3n+1))::after{display:block}
+  .collection-cell:not(:nth-child(3n)):has(~.collection-cell:nth-child(3n+1))>.collection-junction{display:block}
+}
+@media(min-width:761px) and (max-width:1099px){
+  .collection-cell:not(:nth-child(2n)):not(:last-child)::before{display:block}
+  .collection-cell:has(~.collection-cell:nth-child(2n+1))::after{display:block}
+  .collection-cell:not(:nth-child(2n)):has(~.collection-cell:nth-child(2n+1))>.collection-junction{display:block}
+}
+@media(max-width:760px){
+  .workspace-layout[data-workspace-context=library] .collection-grid{--case-gap:18px}
+  .collection-cell:not(:last-child)::after{display:block}
+}
