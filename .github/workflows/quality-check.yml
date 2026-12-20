@@ -52,6 +52,7 @@ jobs:
           node tests/workspace-test.js
           node tests/case-library-test.js
           node tests/warehouse-insights-test.js
+          node tests/warehouse-to-test.js
 
       - name: Check JavaScript syntax
         run: |
@@ -62,6 +63,9 @@ jobs:
           node --check assets/warehouse-data.js
           node --check assets/warehouse-insights.js
           node --check assets/warehouse-lab.js
+          node --check assets/warehouse-to-data.js
+          node --check assets/warehouse-compare.js
+          node --check assets/warehouse-compare-lab.js
           node --check assets/app.js
           node --check assets/simulator.js
           node --check assets/data.js
