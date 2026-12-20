@@ -52,10 +52,12 @@ jobs:
           node tests/workspace-test.js
           node tests/case-library-test.js
           node tests/warehouse-insights-test.js
+          node tests/case-access-test.js
           node tests/warehouse-to-test.js
 
       - name: Check JavaScript syntax
         run: |
+          node --check assets/case-access.js
           node --check assets/workspace.js
           node --check assets/sales-insights.js
           node --check assets/sales-lab.js

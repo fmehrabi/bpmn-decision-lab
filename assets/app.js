@@ -4,8 +4,17 @@
   const key = 'bpmn-decision-lab:case-language:v1';
   const content = document.getElementById('site-content');
   const pages = new Map(Array.from(content.querySelectorAll(':scope > section[id]'), page => [page.id, page]));
+  const access = window.BPMN_CASE_ACCESS || {isLocked: () => false, show: () => {}};
   const validRoute = value => pages.has(value) ? value : (value === 'sales-replay' || value === 'sales-decision') && pages.has('sales-dashboard') ? 'sales-dashboard' : 'cases';
-  const routeFromLocation = () => validRoute(location.hash.slice(1));
+  const routeFromLocation = () => {
+    const route = location.hash.slice(1);
+    if (access.isLocked(route)) {
+      history.replaceState(null, '', location.pathname + location.search + '#cases');
+      access.show(route);
+      return 'cases';
+    }
+    return validRoute(route);
+  };
   const normalizeLanguage = value => value === 'fa' ? 'fa' : 'en';
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motion = {out: 180, in: 260, easing: 'cubic-bezier(.22,.61,.36,1)'};
@@ -92,6 +101,11 @@
     const link = event.target.closest('a[href^="#"]');
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const route = link.getAttribute('href').slice(1);
+    if (access.isLocked(route)) {
+      event.preventDefault();
+      access.show(route, link);
+      return;
+    }
     if (!pages.has(route)) return;
     event.preventDefault();
     if (location.hash !== '#' + route) history.pushState(null,'','#' + route);

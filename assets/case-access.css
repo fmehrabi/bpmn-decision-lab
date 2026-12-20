@@ -1,0 +1,46 @@
+/* Case availability is reflected in the library cards. */
+.collection-cover { position:relative }
+.case-access-badge {
+  position:absolute; inset-block-start:12px; inset-inline-start:12px;
+  display:inline-flex; align-items:center; gap:6px; padding:5px 9px;
+  border:1px solid; border-radius:999px; font-size:11px; font-weight:650;
+  line-height:1.5; box-shadow:0 2px 8px #19344d12; pointer-events:none;
+}
+.case-access-badge svg { flex:none; width:14px; height:14px }
+.case-access-badge.is-available { color:#08665d; background:#e9faf3; border-color:#b9e8d7 }
+.case-access-badge.is-locked { color:#44566a; background:#eef2f6; border-color:#cbd5df }
+.workspace-layout[data-workspace-context=library] .collection-card.case-locked {
+  background:#f2f5f8; border-color:#d6dfe8; box-shadow:0 2px 8px #19344d0b;
+}
+.case-locked .collection-cover img { filter:grayscale(1); opacity:.58 }
+.case-locked .collection-cover { background:#e1e7ee!important }
+.case-locked .collection-card-content { color:#536579 }
+.workspace-layout[data-workspace-context=library] .collection-card.case-locked h2 { color:#46586a }
+.case-locked .collection-category, .case-locked .collection-card-bottom { color:#5b6d80 }
+.case-locked .collection-arrow { color:#596b7d; background:#e4eaf0; border-color:#cbd5df }
+.workspace-layout[data-workspace-context=library] .collection-card.case-locked:hover {
+  border-color:#aab8c7; box-shadow:0 4px 12px #19344d16;
+}
+.case-locked:focus-visible { outline:3px solid #078c95; outline-offset:3px }
+.case-access-dialog {
+  width:min(420px,calc(100% - 32px)); max-height:calc(100% - 32px);
+  border:1px solid #d6e0ea; border-radius:18px; padding:24px;
+  color:#19344d; background:#fff; box-shadow:0 16px 55px #19344d35;
+}
+.case-access-dialog::backdrop { background:#142c4466; backdrop-filter:blur(2px) }
+.case-access-dialog[open] { display:grid; gap:12px }
+.case-access-dialog .access-lock {
+  display:grid; place-items:center; width:42px; height:42px; border-radius:12px;
+  background:#edf2f7; color:#465b71;
+}
+.case-access-dialog h2, .case-access-dialog p { margin:0 }
+.case-access-dialog h2 { font-size:21px; line-height:1.5 }
+.case-access-dialog p { font-size:14px; line-height:1.8; color:#526579 }
+.case-access-dialog .access-name { font-weight:650; color:#28435b }
+.case-access-dialog button {
+  justify-self:end; border:0; border-radius:9px; background:#087e83; color:white;
+  padding:9px 18px; font:inherit; font-weight:650; cursor:pointer;
+}
+.case-access-dialog button:focus-visible { outline:3px solid #078c95; outline-offset:3px }
+html[lang=fa] .case-access-dialog { direction:rtl; font-family:Estedad,Tahoma,sans-serif }
+html[lang=en] .case-access-dialog { direction:ltr }
