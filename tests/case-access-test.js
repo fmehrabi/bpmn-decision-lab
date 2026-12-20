@@ -37,7 +37,7 @@ const document = {
   getElementById: () => dialog,
   querySelectorAll: () => cards,
   querySelector: s => cards.find(c => s.includes('#' + c.route)),
-  createElement: () => ({})
+  createElement: () => ({setAttribute(k, v) { this[k] = v; }})
 };
 const window = {};
 vm.runInNewContext(source, {document, window});
@@ -52,7 +52,6 @@ assert.equal(access.isLocked('warehouse-to'), false);
 assert.equal(access.isLocked('case-05-details'), !available.has('05'));
 access.show('case-05', cards[4]);
 assert.equal(dialog.open, true);
-assert.equal(names.fa.textContent, 'case-05');
 events['button:click']();
 assert.equal(dialog.open, false);
 assert.equal(cards[4].focused, true);

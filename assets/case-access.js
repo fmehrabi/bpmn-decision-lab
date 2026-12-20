@@ -14,14 +14,6 @@
   function show(route, trigger) {
     if (!dialog || dialog.open) return;
     returnFocus = trigger || null;
-    const match = /^case-(\d{2})/.exec(route || '');
-    const card = match && document.querySelector('.collection-card[href="#case-' + match[1] + '"]');
-    for (const language of ['en', 'fa']) {
-      const target = dialog.querySelector('[data-case-access-name="' + language + '"]');
-      const source = card && card.querySelector('h2 [data-lang="' + language + '"]');
-      target.textContent = source ? source.textContent : '';
-      target.hidden = !source;
-    }
     dialog.showModal();
   }
   window.BPMN_CASE_ACCESS = {isLocked, show};
@@ -31,9 +23,8 @@
     card.classList.toggle('case-locked', locked);
     const badge = document.createElement('span');
     badge.className = 'case-access-badge ' + (locked ? 'is-locked' : 'is-available');
-    badge.innerHTML = (locked ? lockIcon : checkIcon) + (locked
-      ? '<span lang="en" data-lang="en">Coming soon</span><span lang="fa" data-lang="fa">در دست آماده‌سازی</span>'
-      : '<span lang="en" data-lang="en">Available</span><span lang="fa" data-lang="fa">در دسترس</span>');
+    badge.innerHTML = locked ? lockIcon : checkIcon + '<span lang="en" data-lang="en">Available</span><span lang="fa" data-lang="fa">در دسترس</span>';
+    if (locked) badge.setAttribute('aria-hidden', 'true');
     card.querySelector('.collection-cover').append(badge);
     if (locked) card.setAttribute('aria-haspopup', 'dialog');
   });

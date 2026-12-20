@@ -36,7 +36,6 @@
 .case-access-dialog h2, .case-access-dialog p { margin:0 }
 .case-access-dialog h2 { font-size:21px; line-height:1.5 }
 .case-access-dialog p { font-size:14px; line-height:1.8; color:#526579 }
-.case-access-dialog .access-name { font-weight:650; color:#28435b }
 .case-access-dialog button {
   justify-self:end; border:0; border-radius:9px; background:#087e83; color:white;
   padding:9px 18px; font:inherit; font-weight:650; cursor:pointer;
