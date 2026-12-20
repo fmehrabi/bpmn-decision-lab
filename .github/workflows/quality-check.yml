@@ -51,6 +51,7 @@ jobs:
           node tests/sales-insights-ui-test.js
           node tests/workspace-test.js
           node tests/case-library-test.js
+          node tests/warehouse-insights-test.js
 
       - name: Check JavaScript syntax
         run: |
@@ -58,6 +59,9 @@ jobs:
           node --check assets/sales-insights.js
           node --check assets/sales-lab.js
           node --check assets/sales-data.js
+          node --check assets/warehouse-data.js
+          node --check assets/warehouse-insights.js
+          node --check assets/warehouse-lab.js
           node --check assets/app.js
           node --check assets/simulator.js
           node --check assets/data.js
